@@ -7,6 +7,13 @@
 <meta property="og:title" content="YIELD – ייעוץ עסקי והטמעת AI מעשית לעסקים קטנים">
 <meta property="og:description" content="עסק שרץ גם בלי שאתם בכל פרט. ייעוץ ניהולי והטמעת AI מעשית בליווי אחד. שיחת היכרות חינם.">
 <meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://yield-mgmt.github.io/smb/">
+<meta property="og:image" content="https://yield-mgmt.github.io/smb/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YIELD – עסק שרץ גם בלי שאתם בכל פרט">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yield-mgmt.github.io/smb/og.jpg">
 <meta name="theme-color" content="#0e1424">
 <meta name="description" content="Business management consulting and practical AI implementation for small and mid-size non-tech companies. One engagement instead of four vendors. Book a free intro call.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap">
@@ -139,6 +146,28 @@ h2{font-size:clamp(1.8rem,4vw,2.9rem);font-weight:700;letter-spacing:-.01em}
 .chip svg{width:18px;height:18px;fill:var(--accent-text);flex:none}
 footer{color:var(--muted);font-size:.88rem;padding-block:8px 40px;border-top:1px solid var(--line);padding-top:24px}
 .toast{position:fixed;inset-inline:0;bottom:88px;margin-inline:auto;width:max-content;max-width:90vw;background:var(--accent);color:var(--accent-ink);font:700 .95rem var(--font-body);padding:10px 18px;border-radius:10px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}.toast.on{opacity:1}
+.lead{display:flex;flex-direction:column;gap:14px;max-width:44rem;border-top:1px solid var(--line);padding-top:22px}
+.lead h3{font-size:1.25rem}
+.lf-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lead label{display:flex;flex-direction:column;gap:6px;font-size:.92rem;color:var(--muted);min-width:0}
+.lead .full{grid-column:1/-1}
+.lead input,.lead select,.lead textarea{font:400 1rem var(--font-body);color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;width:100%;min-width:0}
+.lead input:focus,.lead select:focus,.lead textarea:focus{outline:none;border-color:var(--accent)}
+.lead input[type=tel]{direction:ltr;text-align:start}
+.lead .chk{flex-direction:row;align-items:flex-start;gap:10px;color:var(--fg);font-size:.9rem}
+.lead .chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--accent)}
+.lead .chk a{color:var(--accent-text)}
+.lead .hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0}
+.lead button[type=submit]{align-self:flex-start}
+.lf-msg{min-height:1.4em;font-size:.95rem;color:var(--accent-text)}
+.lf-msg.err{color:var(--alert)}
+.consent{position:fixed;inset-inline:12px;bottom:12px;z-index:40;max-width:620px;margin-inline:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,.35);font-size:.92rem}
+.consent[hidden]{display:none}
+.consent p{color:var(--fg)}.consent a{color:var(--accent-text)}
+.consent div{display:flex;gap:10px;flex-wrap:wrap}.consent .btn{flex:1;min-width:120px}
+.linkbtn{background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+footer a{color:var(--muted)}
+@media (max-width:860px){.consent{bottom:84px}.lf-grid{grid-template-columns:1fr}.lead button[type=submit]{align-self:stretch}}
 .brand .logo-l{display:none}
 .sticky{display:none}
 @media (max-width:860px){.hero,.about{grid-template-columns:1fr}.brand img{height:72px}
@@ -304,6 +333,20 @@ body{padding-bottom:76px}}
           <a class="btn btn-primary" data-cal target="_blank" rel="noopener" href="#contact"><span class="ico-cal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.316 5.684H24v12.632h-5.684V5.684zM5.684 24h12.632v-5.684H5.684V24zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684h12.632zM22.105 0h-3.289v5.184H24V1.895A1.894 1.894 0 0 0 22.105 0zm-3.289 23.5l4.684-4.684h-4.684V23.5zM0 22.105C0 23.152.848 24 1.895 24h3.289v-5.184H0v3.289z"/></svg></span><span data-i18n="ctaPrimary">Book a free intro call</span></a>
           <a class="btn btn-ghost" data-wa target="_blank" rel="noopener" href="#contact"><svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span data-i18n="ctaWa">Message on WhatsApp</span></a>
         </div>
+        <form class="lead" id="lead" novalidate>
+          <h3 data-i18n="lfTitle">Or leave your details and we will get back to you</h3>
+          <div class="lf-grid">
+            <label><span data-i18n="lfName">Full name</span><input name="name" autocomplete="name" required></label>
+            <label><span data-i18n="lfPhone">Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+            <label><span data-i18n="lfBiz">Business name (optional)</span><input name="biz" autocomplete="organization"></label>
+            <label><span data-i18n="lfSize">Number of employees (optional)</span><select name="size"><option value="" data-i18n="lfS0">Choose</option><option value="1-5" data-i18n="lfS1">Up to 5</option><option value="6-20" data-i18n="lfS2">6-20</option><option value="21-50" data-i18n="lfS3">21-50</option><option value="51-200" data-i18n="lfS4">51-200</option></select></label>
+            <label class="full"><span data-i18n="lfMsg">How can we help? (optional)</span><textarea name="msg" rows="3"></textarea></label>
+          </div>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="chk"><input type="checkbox" name="ok" required><span><span data-i18n="lfConsent">I agree to be contacted about this inquiry and accept the</span> <a href="privacy.html" data-priv target="_blank" rel="noopener" data-i18n="lfPriv">privacy policy</a></span></label>
+          <button class="btn btn-primary" type="submit" data-i18n="lfSend">Send</button>
+          <p class="lf-msg" id="lfMsgOut" role="status"></p>
+        </form>
         <div class="contacts">
           <a class="chip" href="tel:+972547722569"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/></svg><span>+972 54-772-2569</span></a>
           <a class="chip" href="mailto:cherkasky.yaniv@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg><span>cherkasky.yaniv@gmail.com</span></a>
@@ -313,11 +356,12 @@ body{padding-bottom:76px}}
     </section>
   </main>
   <div class="sticky"><a class="btn btn-primary" data-wa target="_blank" rel="noopener" href="#contact"><svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span data-i18n="ctaWaShort">WhatsApp</span></a><a class="btn btn-ghost" data-cal target="_blank" rel="noopener" href="#contact"><span data-i18n="navCta">Free intro call</span></a></div>
-  <footer><span dir="ltr" style="unicode-bidi:isolate">© 2026 YIELD MGMT Consulting</span> <span data-i18n="foot">Israel, in person and remotely.</span></footer>
+  <footer><span dir="ltr" style="unicode-bidi:isolate">© 2026 YIELD MGMT Consulting</span> <span data-i18n="foot">Israel, in person and remotely.</span> · <a href="privacy.html" data-priv data-i18n="footPriv">Privacy policy</a> <button type="button" class="linkbtn" id="cookieSet" hidden data-i18n="footCookie">Cookie settings</button></footer>
+<div class="consent" id="consent" role="dialog" aria-label="Cookies" hidden><p><span data-i18n="cbText"></span> <a href="privacy.html" data-priv data-i18n="lfPriv"></a></p><div><button type="button" class="btn btn-ghost btn-sm" id="cbNo" data-i18n="cbNo">Decline</button><button type="button" class="btn btn-primary btn-sm" id="cbYes" data-i18n="cbYes">Accept</button></div></div>
 </div>
 
 <script>
-var CONFIG = { calendarUrl: "https://calendar.app.google/RiDn3kMLKi5TUeUF8", whatsapp: "972547722569" };
+var CONFIG = { calendarUrl: "https://calendar.app.google/RiDn3kMLKi5TUeUF8", whatsapp: "972547722569", metaPixelId: "", formEndpoint: "" };
 var T = {
  en: {
   navCta:"Free intro call",
@@ -338,6 +382,7 @@ var T = {
   h1a:"A business that runs", h1b:"without you in every detail.",
   heroSub:"YIELD helps owners and managers of small companies run the business from one connected place: smarter processes, systems that talk to each other, automation of routine work, lead management and practical AI tools. Management consulting and implementation in a single engagement, instead of four different vendors.",
   ctaPrimary:"Book a free intro call", ctaWa:"Message on WhatsApp", ctaWaShort:"WhatsApp", copied:"Copied to clipboard",
+ lfTitle:"Or leave your details and we will get back to you", lfName:"Full name", lfPhone:"Phone", lfBiz:"Business name (optional)", lfSize:"Number of employees (optional)", lfS0:"Choose", lfS1:"Up to 5", lfS2:"6-20", lfS3:"21-50", lfS4:"51-200", lfMsg:"How can we help? (optional)", lfConsent:"I agree to be contacted about this inquiry and accept the", lfPriv:"privacy policy", lfSend:"Send", lfWa:"WhatsApp opened with your details. Press send in WhatsApp so that we receive your inquiry.", lfThanks:"Thank you, we received your details and will get back to you soon.", lfErr:"Please enter your name, a valid phone number and accept the terms.", cbText:"We use cookies and the Meta pixel to measure how well our ads work. They run only if you accept.", cbYes:"Accept", cbNo:"Decline", footPriv:"Privacy policy", footCookie:"Cookie settings",
   trust1:"25 years of management experience in tech, translated for traditional businesses",
   trust2:"Fixed-price projects, agreed in writing before we start",
   trust3:"Starts from your business problem, not from the technology",
@@ -408,6 +453,7 @@ var T = {
   h1a:"עסק שרץ", h1b:"גם בלי שאתם בכל פרט.",
   heroSub:"YIELD עוזרת לבעלי עסקים ולמנהלים בחברות קטנות לנהל את העסק ממקום אחד מחובר: תהליכים חכמים יותר, מערכות שמדברות זו עם זו, אוטומציה של עבודה שגרתית, ניהול לידים וכלי AI מעשיים. ייעוץ ניהולי והטמעה בליווי אחד, במקום ארבעה ספקים שונים.",
   ctaPrimary:"לקביעת שיחת היכרות חינם", ctaWa:"הודעה בוואטסאפ", ctaWaShort:"וואטסאפ", copied:"הועתק ללוח",
+ lfTitle:"או השאירו פרטים ונחזור אליכם", lfName:"שם מלא", lfPhone:"טלפון", lfBiz:"שם העסק (לא חובה)", lfSize:"מספר עובדים (לא חובה)", lfS0:"בחרו", lfS1:"עד 5", lfS2:"6-20", lfS3:"21-50", lfS4:"51-200", lfMsg:"במה נוכל לעזור? (לא חובה)", lfConsent:"אני מסכים/ה שיחזרו אליי בנוגע לפנייה זו ומאשר/ת את", lfPriv:"מדיניות הפרטיות", lfSend:"שליחה", lfWa:"וואטסאפ נפתח עם הפרטים שמילאתם. לחצו על שליחה בוואטסאפ כדי שנקבל את הפנייה.", lfThanks:"תודה, קיבלנו את הפרטים ונחזור אליכם בהקדם.", lfErr:"נא למלא שם, מספר טלפון תקין ולאשר את התנאים.", cbText:"אנחנו משתמשים בעוגיות ובפיקסל של מטא כדי למדוד את יעילות הפרסום שלנו. הם יופעלו רק אם תאשרו.", cbYes:"אישור", cbNo:"דחייה", footPriv:"מדיניות פרטיות", footCookie:"הגדרות עוגיות",
   trust1:"25 שנות ניסיון ניהולי בהייטק, מתורגם לעסקים מסורתיים",
   trust2:"פרויקטים במחיר קבוע, מוסכם בכתב לפני שמתחילים",
   trust3:"מתחילים מהבעיה העסקית שלכם, לא מהטכנולוגיה",
@@ -471,6 +517,7 @@ function applyLang(l){
   document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-lang")===l))});
   var wa="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(T[l].waText+(SRC?" ("+SRC+")":""));
   document.querySelectorAll("[data-wa]").forEach(function(a){a.href=wa});
+  document.querySelectorAll("[data-priv]").forEach(function(a){a.href="privacy.html?lang="+l});
   document.querySelectorAll("[data-cal]").forEach(function(a){a.href=CONFIG.calendarUrl||wa});
   if(window.drawScan)window.drawScan();
 }
@@ -535,6 +582,46 @@ document.querySelectorAll('a[href^="mailto:"], a[href^="tel:"]').forEach(functio
     copyText(a.getAttribute("href").replace(/^(mailto:|tel:)/,""));
     var emb=true;try{emb=window.self!==window.top}catch(x){emb=true}if(!emb)return;e.preventDefault();try{window.open(a.href,"_blank")}catch(x){}
   });
+});
+var px=0,CK="yield_consent";
+function getC(){try{return localStorage.getItem(CK)}catch(x){return null}}
+function setC(v){try{localStorage.setItem(CK,v)}catch(x){}}
+function loadPixel(){if(px||!CONFIG.metaPixelId)return;px=1;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+fbq("init",CONFIG.metaPixelId);fbq("track","PageView")}
+function track(n){try{if(px&&window.fbq)fbq("track",n)}catch(x){}}
+var cb=document.getElementById("consent");
+if(CONFIG.metaPixelId){
+  document.getElementById("cookieSet").hidden=false;
+  if(getC()==="yes")loadPixel();else if(!getC())cb.hidden=false;
+  document.getElementById("cbYes").addEventListener("click",function(){setC("yes");cb.hidden=true;loadPixel()});
+  document.getElementById("cbNo").addEventListener("click",function(){setC("no");cb.hidden=true});
+  document.getElementById("cookieSet").addEventListener("click",function(){cb.hidden=false});
+}
+document.querySelectorAll("[data-wa]").forEach(function(a){a.addEventListener("click",function(){track("Contact")})});
+document.querySelectorAll("[data-cal]").forEach(function(a){a.addEventListener("click",function(){track("Schedule")})});
+document.querySelectorAll('a[href^="mailto:"], a[href^="tel:"]').forEach(function(a){a.addEventListener("click",function(){track("Contact")})});
+var lf=document.getElementById("lead"),lo=document.getElementById("lfMsgOut");
+lf.addEventListener("submit",function(e){
+  e.preventDefault();var L=T[lang],f=lf.elements;
+  var name=f.name.value.trim(),phone=f.phone.value.trim(),digits=phone.replace(/\D/g,"");
+  if(f.website.value){lo.className="lf-msg";lo.textContent=L.lfThanks;return}
+  if(name.length<2||digits.length<7||!f.ok.checked){lo.className="lf-msg err";lo.textContent=L.lfErr;return}
+  var biz=f.biz.value.trim(),size=f.size.value,msg=f.msg.value.trim();
+  var lines=[L.waText,(lang==="he"?"שם: ":"Name: ")+name,(lang==="he"?"טלפון: ":"Phone: ")+phone];
+  if(biz)lines.push((lang==="he"?"עסק: ":"Business: ")+biz);
+  if(size)lines.push((lang==="he"?"עובדים: ":"Employees: ")+size);
+  if(msg)lines.push((lang==="he"?"הודעה: ":"Message: ")+msg);
+  if(SRC)lines.push("("+SRC+")");
+  var text=lines.join("\n");
+  track("Lead");
+  if(CONFIG.formEndpoint){
+    var fd=new URLSearchParams();fd.set("name",name);fd.set("phone",phone);fd.set("business",biz);fd.set("size",size);fd.set("message",msg);fd.set("source",SRC);fd.set("lang",lang);
+    fetch(CONFIG.formEndpoint,{method:"POST",mode:"no-cors",body:fd}).then(function(){lo.className="lf-msg";lo.textContent=L.lfThanks;lf.reset()},function(){lo.className="lf-msg err";lo.textContent=L.lfErr});
+  }else{
+    try{window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(text),"_blank")}catch(x){}
+    lo.className="lf-msg";lo.textContent=L.lfWa;
+  }
 });
 applyLang(detectLang());
 </script>
