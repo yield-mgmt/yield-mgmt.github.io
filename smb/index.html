@@ -138,6 +138,7 @@ h2{font-size:clamp(1.8rem,4vw,2.9rem);font-weight:700;letter-spacing:-.01em}
 .chip span{font-family:var(--font-mono);font-size:.95rem;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
 .chip svg{width:18px;height:18px;fill:var(--accent-text);flex:none}
 footer{color:var(--muted);font-size:.88rem;padding-block:8px 40px;border-top:1px solid var(--line);padding-top:24px}
+.toast{position:fixed;inset-inline:0;bottom:88px;margin-inline:auto;width:max-content;max-width:90vw;background:var(--accent);color:var(--accent-ink);font:700 .95rem var(--font-body);padding:10px 18px;border-radius:10px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}.toast.on{opacity:1}
 .brand .logo-l{display:none}
 .sticky{display:none}
 @media (max-width:860px){.hero,.about{grid-template-columns:1fr}.brand img{height:72px}
@@ -336,7 +337,7 @@ var T = {
   eyebrow:"Business consulting and practical AI for small and mid-size companies",
   h1a:"A business that runs", h1b:"without you in every detail.",
   heroSub:"YIELD helps owners and managers of small companies run the business from one connected place: smarter processes, systems that talk to each other, automation of routine work, lead management and practical AI tools. Management consulting and implementation in a single engagement, instead of four different vendors.",
-  ctaPrimary:"Book a free intro call", ctaWa:"Message on WhatsApp", ctaWaShort:"WhatsApp",
+  ctaPrimary:"Book a free intro call", ctaWa:"Message on WhatsApp", ctaWaShort:"WhatsApp", copied:"Copied to clipboard",
   trust1:"25 years of management experience in tech, translated for traditional businesses",
   trust2:"Fixed-price projects, agreed in writing before we start",
   trust3:"Starts from your business problem, not from the technology",
@@ -406,7 +407,7 @@ var T = {
   eyebrow:"ייעוץ עסקי והטמעת AI מעשית לחברות קטנות ובינוניות",
   h1a:"עסק שרץ", h1b:"גם בלי שאתם בכל פרט.",
   heroSub:"YIELD עוזרת לבעלי עסקים ולמנהלים בחברות קטנות לנהל את העסק ממקום אחד מחובר: תהליכים חכמים יותר, מערכות שמדברות זו עם זו, אוטומציה של עבודה שגרתית, ניהול לידים וכלי AI מעשיים. ייעוץ ניהולי והטמעה בליווי אחד, במקום ארבעה ספקים שונים.",
-  ctaPrimary:"לקביעת שיחת היכרות חינם", ctaWa:"הודעה בוואטסאפ", ctaWaShort:"וואטסאפ",
+  ctaPrimary:"לקביעת שיחת היכרות חינם", ctaWa:"הודעה בוואטסאפ", ctaWaShort:"וואטסאפ", copied:"הועתק ללוח",
   trust1:"25 שנות ניסיון ניהולי בהייטק, מתורגם לעסקים מסורתיים",
   trust2:"פרויקטים במחיר קבוע, מוסכם בכתב לפני שמתחילים",
   trust3:"מתחילים מהבעיה העסקית שלכם, לא מהטכנולוגיה",
@@ -525,8 +526,15 @@ document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener
   if(!reduce){if("IntersectionObserver"in window)new IntersectionObserver(function(en){en[0].isIntersecting&&!document.hidden?start():stop()}).observe(cv);else start();document.addEventListener("visibilitychange",function(){document.hidden?stop():start()})}
 })();
 
+var toast=document.createElement("div");toast.className="toast";toast.setAttribute("role","status");document.body.appendChild(toast);var tt;
+function copyText(t){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){say()},function(){fallback(t)});return}}catch(x){}fallback(t)}
+function fallback(t){try{var i=document.createElement("textarea");i.value=t;i.setAttribute("readonly","");i.style.cssText="position:fixed;opacity:0";document.body.appendChild(i);i.select();document.execCommand("copy");document.body.removeChild(i);say()}catch(x){}}
+function say(){toast.textContent=T[document.documentElement.lang==="he"?"he":"en"].copied;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("on")},2200)}
 document.querySelectorAll('a[href^="mailto:"], a[href^="tel:"]').forEach(function(a){
-  a.addEventListener("click",function(e){var emb=true;try{emb=window.self!==window.top}catch(x){emb=true}if(!emb)return;e.preventDefault();try{window.open(a.href,"_blank")}catch(x){}});
+  a.addEventListener("click",function(e){
+    copyText(a.getAttribute("href").replace(/^(mailto:|tel:)/,""));
+    var emb=true;try{emb=window.self!==window.top}catch(x){emb=true}if(!emb)return;e.preventDefault();try{window.open(a.href,"_blank")}catch(x){}
+  });
 });
 applyLang(detectLang());
 </script>
